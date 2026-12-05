@@ -6,8 +6,9 @@
 .swiftpm/
 Package.resolved
 
-# App bundle built by scripts/build-app.sh
+# App bundle built by the old scripts/build-app.sh
 build/
+
 
 # Xcode (when opening Package.swift in Xcode)
 xcuserdata/
