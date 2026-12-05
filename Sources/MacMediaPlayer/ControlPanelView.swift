@@ -74,10 +74,11 @@ final class ControlPanelView: NSVisualEffectView {
         spacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         spacer.heightAnchor.constraint(equalToConstant: 1).isActive = true
 
-        let bottomRow = NSStackView(views: [speakerLow, volumeSlider, speakerHigh, spacer, repeatButton])
+        let bottomRow = NSStackView(views: [spacer, speakerLow, volumeSlider, speakerHigh, repeatButton])
         bottomRow.orientation = .horizontal
         bottomRow.alignment = .centerY
         bottomRow.spacing = 6
+        bottomRow.setCustomSpacing(14, after: speakerHigh)
 
         let stack = NSStackView(views: [positionRow, bottomRow])
         stack.orientation = .vertical
@@ -98,6 +99,10 @@ final class ControlPanelView: NSVisualEffectView {
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
+
+    func setVolume(_ volume: Float) {
+        volumeSlider.floatValue = min(max(volume, 0), 1)
+    }
 
     func update(current: Double, duration: Double) {
         let duration = duration.isFinite ? max(duration, 0) : 0

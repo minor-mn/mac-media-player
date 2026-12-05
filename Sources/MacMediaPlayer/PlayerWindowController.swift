@@ -39,6 +39,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
     private var controlsVisible = true
 
     private static var cascadePoint: NSPoint?
+    private static let volumeDefaultsKey = "playerVolume"
 
     private var isPlaying: Bool { player.rate != 0 }
     private var isFullScreen: Bool { window?.styleMask.contains(.fullScreen) ?? false }
@@ -109,10 +110,19 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
     }
 
     private func bindControls() {
+        let savedVolume: Float = UserDefaults.standard.object(forKey: Self.volumeDefaultsKey) != nil
+            ? min(max(UserDefaults.standard.float(forKey: Self.volumeDefaultsKey), 0), 1)
+            : 1.0
+        player.volume = savedVolume
+        controlPanel.setVolume(savedVolume)
+
         controlPanel.onScrubBegan = { [weak self] in self?.scrubBegan() }
         controlPanel.onScrub = { [weak self] seconds in self?.scrub(to: seconds) }
         controlPanel.onScrubEnded = { [weak self] in self?.scrubEnded() }
-        controlPanel.onVolumeChanged = { [weak self] volume in self?.player.volume = volume }
+        controlPanel.onVolumeChanged = { [weak self] volume in
+            self?.player.volume = volume
+            UserDefaults.standard.set(volume, forKey: Self.volumeDefaultsKey)
+        }
         controlPanel.onRepeatChanged = { [weak self] on in self?.isRepeatOn = on }
 
         interactionView.onSingleClick = { [weak self] in self?.togglePlay() }
