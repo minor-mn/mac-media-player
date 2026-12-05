@@ -37,7 +37,8 @@ final class ControlPanelView: NSVisualEffectView {
         positionSlider.onTrackingBegan = { [weak self] in self?.onScrubBegan?() }
         positionSlider.onTrackingEnded = { [weak self] in self?.onScrubEnded?() }
         positionSlider.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        positionSlider.widthAnchor.constraint(greaterThanOrEqualToConstant: 120).isActive = true
+        positionSlider.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        positionSlider.widthAnchor.constraint(greaterThanOrEqualToConstant: 60).isActive = true
 
         volumeSlider.minValue = 0
         volumeSlider.maxValue = 1
@@ -47,7 +48,7 @@ final class ControlPanelView: NSVisualEffectView {
         volumeSlider.refusesFirstResponder = true
         volumeSlider.target = self
         volumeSlider.action = #selector(volumeChanged(_:))
-        volumeSlider.widthAnchor.constraint(equalToConstant: 80).isActive = true
+        volumeSlider.widthAnchor.constraint(equalToConstant: 100).isActive = true
 
         repeatButton.image = NSImage(systemSymbolName: "repeat", accessibilityDescription: "リピート")
         repeatButton.imagePosition = .imageOnly
@@ -63,16 +64,25 @@ final class ControlPanelView: NSVisualEffectView {
         let speakerLow = Self.makeSymbol("speaker.fill")
         let speakerHigh = Self.makeSymbol("speaker.wave.3.fill")
 
-        let stack = NSStackView(views: [
-            elapsedLabel, positionSlider, remainingLabel,
-            speakerLow, volumeSlider, speakerHigh,
-            repeatButton,
-        ])
-        stack.orientation = .horizontal
-        stack.alignment = .centerY
+        let positionRow = NSStackView(views: [elapsedLabel, positionSlider, remainingLabel])
+        positionRow.orientation = .horizontal
+        positionRow.alignment = .centerY
+        positionRow.spacing = 6
+
+        let spacer = NSView()
+        spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        spacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        spacer.heightAnchor.constraint(equalToConstant: 1).isActive = true
+
+        let bottomRow = NSStackView(views: [speakerLow, volumeSlider, speakerHigh, spacer, repeatButton])
+        bottomRow.orientation = .horizontal
+        bottomRow.alignment = .centerY
+        bottomRow.spacing = 6
+
+        let stack = NSStackView(views: [positionRow, bottomRow])
+        stack.orientation = .vertical
+        stack.alignment = .width
         stack.spacing = 6
-        stack.setCustomSpacing(18, after: remainingLabel)
-        stack.setCustomSpacing(18, after: speakerHigh)
         stack.edgeInsets = NSEdgeInsets(top: 8, left: 14, bottom: 8, right: 14)
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)

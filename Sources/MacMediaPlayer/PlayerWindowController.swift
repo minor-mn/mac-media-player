@@ -87,8 +87,8 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
             container.addSubview(view)
         }
 
-        let preferredWidth = controlPanel.widthAnchor.constraint(equalToConstant: 620)
-        preferredWidth.priority = .defaultHigh
+        let panelWidth = controlPanel.widthAnchor.constraint(equalTo: container.widthAnchor, multiplier: 0.9)
+        panelWidth.priority = NSLayoutConstraint.Priority(490)
         NSLayoutConstraint.activate([
             playerView.leadingAnchor.constraint(equalTo: container.leadingAnchor),
             playerView.trailingAnchor.constraint(equalTo: container.trailingAnchor),
@@ -102,8 +102,7 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
 
             controlPanel.centerXAnchor.constraint(equalTo: container.centerXAnchor),
             controlPanel.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -16),
-            controlPanel.leadingAnchor.constraint(greaterThanOrEqualTo: container.leadingAnchor, constant: 16),
-            preferredWidth,
+            panelWidth,
         ])
 
         window.initialFirstResponder = interactionView

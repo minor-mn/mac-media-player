@@ -7,64 +7,64 @@ enum MainMenu {
             ?? ProcessInfo.processInfo.processName
         let mainMenu = NSMenu()
 
-        // アプリケーションメニュー
+        // Application menu
         let appMenu = NSMenu(title: appName)
-        appMenu.addItem(withTitle: "\(appName)について",
+        appMenu.addItem(withTitle: "About \(appName)",
                         action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
                         keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "\(appName)を隠す",
+        appMenu.addItem(withTitle: "Hide \(appName)",
                         action: #selector(NSApplication.hide(_:)),
                         keyEquivalent: "h")
-        appMenu.addItem(withTitle: "ほかを隠す",
+        appMenu.addItem(withTitle: "Hide Others",
                         action: #selector(NSApplication.hideOtherApplications(_:)),
                         keyEquivalent: "h")
             .keyEquivalentModifierMask = [.command, .option]
-        appMenu.addItem(withTitle: "すべてを表示",
+        appMenu.addItem(withTitle: "Show All",
                         action: #selector(NSApplication.unhideAllApplications(_:)),
                         keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "\(appName)を終了",
+        appMenu.addItem(withTitle: "Quit \(appName)",
                         action: #selector(NSApplication.terminate(_:)),
                         keyEquivalent: "q")
         addSubmenu(appMenu, to: mainMenu)
 
-        // ファイル
-        let fileMenu = NSMenu(title: "ファイル")
-        fileMenu.addItem(withTitle: "開く…",
+        // File
+        let fileMenu = NSMenu(title: "File")
+        fileMenu.addItem(withTitle: "Open…",
                          action: #selector(AppDelegate.openDocument(_:)),
                          keyEquivalent: "o")
         fileMenu.addItem(.separator())
-        fileMenu.addItem(withTitle: "閉じる",
+        fileMenu.addItem(withTitle: "Close",
                          action: #selector(NSWindow.performClose(_:)),
                          keyEquivalent: "w")
-        fileMenu.addItem(withTitle: "名前を付けて保存…",
+        fileMenu.addItem(withTitle: "Save As…",
                          action: #selector(PlayerWindowController.saveDocumentAs(_:)),
                          keyEquivalent: "s")
             .keyEquivalentModifierMask = [.command, .shift]
         addSubmenu(fileMenu, to: mainMenu)
 
-        // 編集
-        let editMenu = NSMenu(title: "編集")
-        editMenu.addItem(withTitle: "トリム…",
-                         action: #selector(PlayerWindowController.trimMovie(_:)),
-                         keyEquivalent: "t")
-        addSubmenu(editMenu, to: mainMenu)
+        // Movie
+        let movieMenu = NSMenu(title: "Movie")
+        movieMenu.addItem(withTitle: "Trim…",
+                          action: #selector(PlayerWindowController.trimMovie(_:)),
+                          keyEquivalent: "t")
+        addSubmenu(movieMenu, to: mainMenu)
 
-        // ウインドウ
-        let windowMenu = NSMenu(title: "ウインドウ")
-        windowMenu.addItem(withTitle: "しまう",
+        // Window
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(withTitle: "Minimize",
                            action: #selector(NSWindow.performMiniaturize(_:)),
                            keyEquivalent: "m")
-        windowMenu.addItem(withTitle: "拡大/縮小",
+        windowMenu.addItem(withTitle: "Zoom",
                            action: #selector(NSWindow.performZoom(_:)),
                            keyEquivalent: "")
-        windowMenu.addItem(withTitle: "フルスクリーンにする",
+        windowMenu.addItem(withTitle: "Enter Full Screen",
                            action: #selector(NSWindow.toggleFullScreen(_:)),
                            keyEquivalent: "f")
             .keyEquivalentModifierMask = [.command, .control]
         windowMenu.addItem(.separator())
-        windowMenu.addItem(withTitle: "すべてを手前に移動",
+        windowMenu.addItem(withTitle: "Bring All to Front",
                            action: #selector(NSApplication.arrangeInFront(_:)),
                            keyEquivalent: "")
         addSubmenu(windowMenu, to: mainMenu)

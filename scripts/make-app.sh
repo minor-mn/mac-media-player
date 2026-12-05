@@ -26,7 +26,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
-  <string>ja</string>
+  <string>en</string>
   <key>CFBundleExecutable</key>
   <string>MacMediaPlayer</string>
   <key>CFBundleIconFile</key>
