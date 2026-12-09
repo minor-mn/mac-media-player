@@ -225,7 +225,13 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
         } else {
             // 最後まで再生し終わっていたら頭から
             if player.currentTime() >= duration - CMTime(value: 1, timescale: 30) {
-                player.seek(to: .zero)
+                Task {
+                    let finished = await player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
+                    guard finished, !isTrimming else { return }
+                    player.play()
+                    showControls()
+                }
+                return
             }
             player.play()
             showControls()
@@ -240,8 +246,11 @@ final class PlayerWindowController: NSWindowController, NSWindowDelegate, NSMenu
 
     private func playbackDidReachEnd() {
         if isRepeatOn {
-            player.seek(to: .zero)
-            player.play()
+            Task {
+                let finished = await player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
+                guard finished, isRepeatOn, !isTrimming else { return }
+                player.play()
+            }
         } else {
             showControls()
         }
